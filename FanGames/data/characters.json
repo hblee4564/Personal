@@ -1,0 +1,110 @@
+{
+  "chunyang": {
+    "id": "chunyang",
+    "name": "천양",
+    "role": "탱커",
+    "description": "압도적인 체력과 쉴드로 아군을 보호하는 요새입니다.",
+    "baseStats": { "hp": 220, "mp": 150, "atk": 80, "def": 25, "spd": 30 },
+    "basicSkill": "ear_mallet",
+    "skills": ["shield_bash", "taunt", "focused_fire", "war_cry", "berserker_rage"]
+  },
+  "kyaang": {
+    "id": "kyaang",
+    "name": "캬앙",
+    "role": "흡혈",
+    "description": "적의 생명력을 흡수하여 자신의 힘으로 전환하는 어둠의 성주입니다.",
+    "baseStats": { "hp": 160, "mp": 220, "atk": 120, "def": 12, "spd": 40 },
+    "basicSkill": "bloody_scratch",
+    "skills": ["blood_thirst", "mad_bite", "absolute_rule"]
+  },
+  "pani": {
+    "id": "pani",
+    "name": "파니",
+    "role": "딜러",
+    "description": "다양한 탄종을 활용하여 상황에 맞는 화력을 투사하는 거너입니다.",
+    "baseStats": { "hp": 140, "mp": 240, "atk": 130, "def": 15, "spd": 50 },
+    "basicSkill": "pistol_shot",
+    "skills": ["precise_shot", "ammo_change", "perfect_aim"]
+  },
+  "madaom": {
+    "id": "madaom",
+    "name": "마다옴",
+    "role": "기만",
+    "description": "화려한 꼬리 기술로 적을 현혹하고 치명적인 일격을 가합니다.",
+    "baseStats": { "hp": 150, "mp": 220, "atk": 90, "def": 14, "spd": 45 },
+    "basicSkill": "tail_swing",
+    "skills": ["tail_whip", "mirage", "perfect_deception"]
+  },
+  "munmomo": {
+    "id": "munmomo",
+    "name": "문모모",
+    "role": "마법",
+    "description": "음악에 실린 저주로 적을 서서히 파멸로 이끄는 마법사입니다.",
+    "baseStats": { "hp": 120, "mp": 300, "atk": 100, "def": 8, "spd": 55 },
+    "basicSkill": "sound_wave",
+    "skills": ["curse_song", "malignant_range", "judgment_voice", "expose_weakness", "expose_all"]
+  },
+  "nanamun": {
+    "id": "nanamun",
+    "name": "나나문",
+    "role": "주문",
+    "description": "얼음과 바람의 이중 원소를 다루는 달의 마녀입니다.",
+    "baseStats": { "hp": 130, "mp": 280, "atk": 110, "def": 15, "spd": 48 },
+    "basicSkill": "lunar_bolt",
+    "skills": ["ice_arrow", "wind_cut", "absolute_zero", "ice_lance"]
+  },
+  "hanaming": {
+    "id": "hanaming",
+    "name": "한아밍",
+    "role": "힐러",
+    "description": "신성한 빛으로 아군을 치유하고 보호하는 성녀입니다.",
+    "baseStats": { "hp": 160, "mp": 260, "atk": 75, "def": 25, "spd": 35 },
+    "basicSkill": "holy_smite",
+    "skills": ["light_of_recovery", "wide_heal", "divine_defense"]
+  },
+  "imhaming": {
+    "id": "imhaming",
+    "name": "임하밍",
+    "role": "올라운더",
+    "description": "재료를 수집하고 도구를 제작하여 어떤 상황에도 대처합니다.",
+    "baseStats": { "hp": 175, "mp": 200, "atk": 95, "def": 22, "spd": 42 },
+    "basicSkill": "wrench_swing",
+    "skills": ["mining", "craft_tool", "perfect_creation", "fire_brand", "inferno_seal"]
+  },
+  "kimwello": {
+    "id": "kimwello",
+    "name": "김웰로",
+    "role": "돌격",
+    "description": "빠른 구르기와 돌격으로 전장을 휩쓰는 전사입니다.",
+    "baseStats": { "hp": 200, "mp": 190, "atk": 105, "def": 20, "spd": 38 },
+    "basicSkill": "body_slam",
+    "skills": ["rolling", "assault", "earth_shatter"]
+  },
+  "dalta": {
+    "id": "dalta",
+    "name": "달타",
+    "role": "소환사",
+    "description": "벌들을 소환하여 적을 교란하고 폭발적인 피해를 입힙니다.",
+    "baseStats": { "hp": 140, "mp": 230, "atk": 85, "def": 14, "spd": 43 },
+    "basicSkill": "bee_sting",
+    "skills": ["summon_bee", "hive_boost", "bee_explosion"]
+  },
+  "mocab": {
+    "id": "mocab",
+    "name": "모카:b",
+    "role": "서포터",
+    "description": "노래로 아군의 사기를 높이고 능력을 극대화하는 서포터입니다.",
+    "baseStats": { "hp": 135, "mp": 250, "atk": 70, "def": 15, "spd": 52 },
+    "basicSkill": "mic_toss",
+    "skills": ["cheer_song", "harmony", "final_chorus"]
+  },
+  "kapu": {
+    "id": "kapu",
+    "name": "카푸",
+    "role": "성장형",
+    "description": "야생의 본능으로 시간이 갈수록 더욱 강력해지는 늑대입니다.",
+    "baseStats": { "hp": 100, "mp": 200, "atk": 110, "def": 10, "spd": 60 },
+    "basicSkill": "claw_swipe",
+    "skills": ["wild_instinct", "wolf_howl", "strongest_wolf"]
+  }
+}

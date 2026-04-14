@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>천타버스 어드벤처 - 로드 테스트</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 20px;
+            background: #1e1e1e;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 { color: #d4af37; }
+        h2 { color: #1abc9c; margin-top: 20px; }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid;
+        }
+        .status.ok {
+            background: rgba(52, 211, 153, 0.1);
+            border-color: #20c997;
+            color: #20c997;
+        }
+        .status.error {
+            background: rgba(255, 82, 82, 0.1);
+            border-color: #ff5252;
+            color: #ff5252;
+        }
+        .status.warning {
+            background: rgba(255, 193, 7, 0.1);
+            border-color: #ffc107;
+            color: #ffc107;
+        }
+        code {
+            background: #0d0d0d;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        pre {
+            background: #0d0d0d;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 천타버스 어드벤처 - 로드 테스트</h1>
+        <p>이 페이지는 모듈 로드 및 초기 설정을 테스트합니다.</p>
+        
+        <div id="test-results"></div>
+    </div>
+
+    <script type="module">
+        const results = document.getElementById('test-results');
+        
+        function addResult(title, status, message) {
+            const div = document.createElement('div');
+            div.className = `status ${status}`;
+            div.innerHTML = `<strong>${title}</strong>: ${message}`;
+            results.appendChild(div);
+        }
+
+        async function runTests() {
+            try {
+                // Test 1: Icons module load
+                try {
+                    const { ItemIcons, getItemIcon, getEnemyIcon, getCharacterPortrait } = await import('../js/utils/icons.js');
+                    addResult('✓ Icons Module', 'ok', '아이콘 모듈 로드 성공');
+                    
+                    const testItem = getItemIcon('sword');
+                    addResult('✓ ItemIcon Function', 'ok', `아이템 아이콘 테스트: ${testItem.emoji} ${testItem.name}`);
+                    
+                    const testEnemy = getEnemyIcon('boss');
+                    addResult('✓ EnemyIcon Function', 'ok', `적 아이콘 테스트: ${testEnemy.emoji} ${testEnemy.name}`);
+                    
+                    const testChar = getCharacterPortrait('chunyang');
+                    addResult('✓ CharacterPortrait Function', 'ok', `캐릭터 포트레이트 테스트: ${testChar.emoji} ${testChar.name}`);
+                } catch (e) {
+                    addResult('✗ Icons Module', 'error', `모듈 로드 실패: ${e.message}`);
+                }
+
+                // Test 2: GameState module load
+                try {
+                    const { GameState } = await import('../js/state.js');
+                    addResult('✓ GameState Module', 'ok', 'GameState 모듈 로드 성공');
+                    addResult('✓ GameState Structure', 'ok', `플레이어 ID: ${GameState.player.id || '(초기화 전)'}`);
+                } catch (e) {
+                    addResult('✗ GameState Module', 'error', `모듈 로드 실패: ${e.message}`);
+                }
+
+                // Test 3: Engine modules check
+                try {
+                    const { CombatEngine } = await import('../js/engine/combat.js');
+                    addResult('✓ CombatEngine Module', 'ok', 'CombatEngine 모듈 로드 성공');
+                } catch (e) {
+                    addResult('✗ CombatEngine Module', 'error', `모듈 로드 실패: ${e.message}`);
+                }
+
+                try {
+                    const { NodeEngine } = await import('../js/engine/node.js');
+                    addResult('✓ NodeEngine Module', 'ok', 'NodeEngine 모듈 로드 성공');
+                } catch (e) {
+                    addResult('✗ NodeEngine Module', 'error', `모듈 로드 실패: ${e.message}`);
+                }
+
+                try {
+                    const { EventEngine } = await import('../js/engine/event.js');
+                    addResult('✓ EventEngine Module', 'ok', 'EventEngine 모듈 로드 성공');
+                } catch (e) {
+                    addResult('✗ EventEngine Module', 'error', `모듈 로드 실패: ${e.message}`);
+                }
+
+                // Test 4: Data files
+                try {
+                    const charRes = await fetch('../data/characters.json');
+                    if (charRes.ok) {
+                        const characters = await charRes.json();
+                        addResult('✓ Characters Data', 'ok', `${Object.keys(characters).length}개 캐릭터 로드 완료`);
+                    } else {
+                        addResult('✗ Characters Data', 'warning', `HTTP ${charRes.status}`);
+                    }
+                } catch (e) {
+                    addResult('✗ Characters Data', 'error', `데이터 로드 실패: ${e.message}`);
+                }
+
+                try {
+                    const skillRes = await fetch('../data/skills.json');
+                    if (skillRes.ok) {
+                        const skills = await skillRes.json();
+                        addResult('✓ Skills Data', 'ok', `${Object.keys(skills).length}개 스킬 로드 완료`);
+                    } else {
+                        addResult('✗ Skills Data', 'warning', `HTTP ${skillRes.status}`);
+                    }
+                } catch (e) {
+                    addResult('✗ Skills Data', 'error', `데이터 로드 실패: ${e.message}`);
+                }
+
+                // Test 5: CSS check
+                const styles = document.styleSheets;
+                const cssFiles = [];
+                for (let style of styles) {
+                    if (style.href) {
+                        cssFiles.push(style.href.split('/').pop());
+                    }
+                }
+                if (cssFiles.length > 0) {
+                    addResult('✓ CSS Files', 'ok', `${cssFiles.length}개 CSS 파일 로드됨`);
+                } else {
+                    addResult('✗ CSS Files', 'warning', 'CSS 파일이 로드되지 않았습니다');
+                }
+
+                // Test 6: DOM elements
+                const requiredElements = [
+                    'game-container', 'game-view', 'status-bar', 'inventory-bar',
+                    'start-menu', 'char-select', 'active-event', 'combat-view',
+                    'shop-view', 'sanctuary-view', 'result-view', 'level-up-modal'
+                ];
+                const missingElements = [];
+                requiredElements.forEach(id => {
+                    if (!document.getElementById(id)) {
+                        missingElements.push(id);
+                    }
+                });
+                
+                if (missingElements.length === 0) {
+                    addResult('✓ DOM Elements', 'ok', '모든 필요한 DOM 요소가 존재합니다');
+                } else {
+                    addResult('✗ DOM Elements', 'warning', `누락된 요소: ${missingElements.join(', ')}`);
+                }
+
+                // Summary
+                const okCount = results.querySelectorAll('.status.ok').length;
+                const errorCount = results.querySelectorAll('.status.error').length;
+                const warningCount = results.querySelectorAll('.status.warning').length;
+                
+                console.log(`✅ 테스트 완료: OK=${okCount}, ERROR=${errorCount}, WARNING=${warningCount}`);
+                
+            } catch (e) {
+                addResult('✗ Test Framework', 'error', `테스트 프레임워크 오류: ${e.message}`);
+            }
+        }
+
+        // Wait for DOM to be ready
+        document.addEventListener('DOMContentLoaded', runTests);
+        if (document.readyState !== 'loading') {
+            runTests();
+        }
+    </script>
+</body>
+</html>

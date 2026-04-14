@@ -1,0 +1,57 @@
+{
+  "old_map": {
+    "id": "old_map",
+    "name": "낡은 요새 지도",
+    "type": "key",
+    "description": "이벤트에서 추가 선택지를 열 수 있습니다.",
+    "effect": { "type": "lore" }
+  },
+  "minor_potion": {
+    "id": "minor_potion",
+    "name": "하급 포션",
+    "type": "potion",
+    "description": "체력을 50 회복합니다.",
+    "effect": { "type": "heal_hp", "amount": 50 },
+    "price": 30
+  },
+  "major_potion": {
+    "id": "major_potion",
+    "name": "중급 포션",
+    "type": "potion",
+    "description": "체력을 100 회복합니다.",
+    "effect": { "type": "heal_hp", "amount": 100 },
+    "price": 60
+  },
+  "mana_potion": {
+    "id": "mana_potion",
+    "name": "마나 물약",
+    "type": "potion",
+    "description": "마나를 50 회복합니다.",
+    "effect": { "type": "heal_mp", "amount": 50 },
+    "price": 40
+  },
+  "iron_sword": {
+    "id": "iron_sword",
+    "name": "철제 검",
+    "type": "weapon",
+    "description": "공격력을 10 증가시킵니다.",
+    "effect": { "type": "stat_boost", "stat": "atk", "amount": 10 },
+    "price": 80
+  },
+  "steel_armor": {
+    "id": "steel_armor",
+    "name": "강철 갑옷",
+    "type": "armor",
+    "description": "방어력을 8 증가시킵니다.",
+    "effect": { "type": "stat_boost", "stat": "def", "amount": 8 },
+    "price": 75
+  },
+  "ruby_ring": {
+    "id": "ruby_ring",
+    "name": "루비 반지",
+    "type": "accessory",
+    "description": "최대 마나를 20 증가시킵니다.",
+    "effect": { "type": "stat_boost", "stat": "maxMp", "amount": 20 },
+    "price": 100
+  }
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Skills Data Test</title>
+</head>
+<body>
+    <h1>Skills Data Test</h1>
+    <div id="result"></div>
+
+    <script>
+        async function testSkillsData() {
+            try {
+                const response = await fetch('FanGames/data/skills.json');
+                const skills = await response.json();
+                
+                const resultDiv = document.getElementById('result');
+                resultDiv.innerHTML = `
+                    <p>✓ Skills data loaded successfully</p>
+                    <p>Total skills: ${Object.keys(skills).length}</p>
+                    <p>Sample skills: ${Object.keys(skills).slice(0, 5).join(', ')}</p>
+                    <pre>${JSON.stringify(skills['shield_bash'], null, 2)}</pre>
+                `;
+            } catch (error) {
+                document.getElementById('result').innerHTML = `<p style="color: red;">✗ Failed to load: ${error.message}</p>`;
+            }
+        }
+
+        testSkillsData();
+    </script>
+</body>
+</html>

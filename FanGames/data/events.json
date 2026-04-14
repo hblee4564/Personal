@@ -1,0 +1,577 @@
+{
+  "start_nodes": {
+    "chunyang_fortress": {
+      "id": "fortress_entrance",
+      "title": "요새 입구",
+      "description": "거대한 철문이 앞을 가로막고 있습니다. 요새 안에서 차원의 균열이 느껴집니다.",
+      "image": "fortress_gate.png",
+      "options": [
+        {
+          "text": "정문으로 당당하게 들어간다",
+          "effect": { "type": "combat", "difficulty": 1 },
+          "result": "정문의 경비병들이 당신을 발견했습니다!"
+        },
+        {
+          "text": "옆쪽의 작은 통로를 탐색한다",
+          "effect": { "type": "stat", "hp": -10, "item": "old_map" },
+          "result": "좁은 통로를 지나며 약간의 상처를 입었지만, 요새의 지도를 발견했습니다."
+        },
+        {
+          "text": "[방패 계열 스킬] 경비 규정에 맞는 자세로 접근한다",
+          "blue": true,
+          "requires": { "skillsAny": ["shield_bash", "taunt", "divine_defense"] },
+          "effect": { "type": "stat", "hp": 15 },
+          "result": "경비가 당신의 훈련된 태도를 인정하고 짧은 대화 끝에 길을 터줍니다. 체력도 회복됩니다."
+        },
+        {
+          "text": "문을 강하게 두드려 협상을 시도한다",
+          "effect": { "type": "event", "next": "negotiation" },
+          "result": "안쪽에서 묵직한 목소리가 들려옵니다."
+        }
+      ]
+    },
+    "pani_armory": {
+      "id": "armory_gate",
+      "title": "차원 무기고",
+      "description": "냄새 나는 기름과 탄피가 가득한 창고입니다. 관리자의 목소리가 스피커를 통해 울립니다.",
+      "options": [
+        {
+          "text": "정식 절차로 출입을 요청한다",
+          "effect": { "type": "combat", "difficulty": 1.05 },
+          "result": "경비 드론이 접근을 막습니다!"
+        },
+        {
+          "text": "폐품 더미 뒤로 잠입한다",
+          "effect": { "type": "stat", "hp": -8 },
+          "result": "금속 조각에 긁혔지만 들키지 않고 안쪽으로 빠져듭니다."
+        },
+        {
+          "text": "[사격 스킬] 정밀 조준으로 감시 카메라를 무력화한다",
+          "blue": true,
+          "requires": { "skillsAny": ["precise_shot", "perfect_aim", "pistol_shot"] },
+          "effect": { "type": "stat", "mp": 20 },
+          "result": "렌즈만 맞춰 깨뜨려 알람이 울리지 않습니다. 여유가 생겨 마나가 돌아옵니다."
+        }
+      ]
+    }
+  },
+  "events": {
+    "negotiation": {
+      "id": "negotiation",
+      "title": "협상",
+      "description": "철문 너머 수문장이 당신을 내려다봅니다. 잠시 침묵이 흐릅니다.",
+      "options": [
+        {
+          "text": "균열 안정화를 명목으로 협력을 제안한다",
+          "effect": { "type": "stat", "hp": 10 },
+          "result": "수문장이 고개를 끄덕이며 응급 패스를 넘깁니다."
+        },
+        {
+          "text": "결국 힘으로 통한다",
+          "effect": { "type": "combat", "difficulty": 0.95 },
+          "result": "협상은 결렬. 곧바로 충돌이 벌어집니다!"
+        }
+      ]
+    },
+    "fortress_patrol": {
+      "id": "fortress_patrol",
+      "title": "순찰로",
+      "description": "보도 위에서 순찰대의 발소리가 들려옵니다.",
+      "options": [
+        {
+          "text": "그림자에 몸을 숨긴다",
+          "effect": { "type": "stat" },
+          "result": "순찰이 지나가고 아무 일도 없었습니다."
+        },
+        {
+          "text": "정면으로 맞선다",
+          "effect": { "type": "combat", "difficulty": 1 },
+          "result": "순찰대와 조우했습니다!"
+        }
+      ]
+    },
+    "fortress_rumor": {
+      "id": "fortress_rumor",
+      "title": "병사들의 수군거림",
+      "description": "두 병사가 균열에 대해 이야기하고 있습니다.",
+      "options": [
+        {
+          "text": "정보를 엿듣는다",
+          "effect": { "type": "stat", "item": "minor_potion" },
+          "result": "누군가 두고 간 하급 포션을 집어 챙깁니다."
+        },
+        {
+          "text": "지나친다",
+          "effect": { "type": "stat" },
+          "result": "조용히 자리를 떠납니다."
+        }
+      ]
+    },
+    "fortress_treasure_find": {
+      "id": "fortress_treasure_find",
+      "title": "숨겨진 보급함",
+      "description": "벽 틈에 끼어 있는 낡은 상자가 보입니다. 내부에서 희미한 빛이 새어나옵니다.",
+      "options": [
+        {
+          "text": "상자를 연다",
+          "effect": { "type": "stat", "gold": 20 },
+          "result": "상자를 열었습니다! 골드를 획득했습니다."
+        },
+        {
+          "text": "함정일 수 있으니 비켜간다",
+          "effect": { "type": "stat" },
+          "result": "아무 일 없이 지나갑니다."
+        },
+        {
+          "text": "[탐색 아이템] 낡은 지도로 안전한 각도를 찾는다",
+          "blue": true,
+          "requires": { "itemsAny": ["old_map"] },
+          "effect": { "type": "stat", "gold": 50 },
+          "result": "지도에 표시된 숨은 칸에서 많은 골드를 발견했습니다!"
+        }
+      ]
+    },
+
+    "fortress_library": {
+      "id": "fortress_library",
+      "title": "금지 도서관",
+      "description": "철창으로 잠긴 서가에 낡은 전술서와 금지된 주술서가 꽂혀 있습니다. 관리자의 눈을 피해야 합니다.",
+      "options": [
+        {
+          "text": "강행 돌파해 책을 가져온다 (HP -20)",
+          "effect": { "type": "stat", "hp": -20, "exp": 50 },
+          "result": "경보를 뚫고 책을 탈취했습니다. 많은 지식을 얻었습니다."
+        },
+        {
+          "text": "조용히 책장만 훑어본다",
+          "effect": { "type": "stat", "exp": 25 },
+          "result": "제한된 시간 안에 핵심 내용만 머릿속에 담았습니다."
+        },
+        {
+          "text": "[회복 스킬] 치료사임을 밝혀 합법적으로 입장한다",
+          "blue": true,
+          "requires": { "skillsAny": ["light_of_recovery", "wide_heal", "divine_defense"] },
+          "effect": { "type": "stat", "exp": 60, "hp": 10 },
+          "result": "의료 목적임을 인정받아 자유롭게 열람하고 나왔습니다."
+        }
+      ]
+    },
+
+    "fortress_prisoner": {
+      "id": "fortress_prisoner",
+      "title": "포로 심문실",
+      "description": "붙잡힌 차원 여행자가 당신에게 눈짓을 합니다. '제발 도와주세요!'",
+      "options": [
+        {
+          "text": "간수를 제압하고 구출한다",
+          "effect": { "type": "combat", "difficulty": 1.05 },
+          "result": "간수들과 충돌이 발생했습니다!"
+        },
+        {
+          "text": "감시가 소홀한 틈을 타 탈출을 돕는다",
+          "effect": { "type": "stat", "gold": 35 },
+          "result": "여행자는 고마움의 표시로 숨겨뒀던 골드를 건넵니다."
+        },
+        {
+          "text": "못 본 척하고 지나간다",
+          "effect": { "type": "stat" },
+          "result": "불편한 마음으로 자리를 피합니다."
+        }
+      ]
+    },
+
+    "fortress_altar": {
+      "id": "fortress_altar",
+      "title": "차원 제단",
+      "description": "깊은 복도 끝에 붉게 빛나는 제단이 있습니다. 누군가 이미 피를 바쳤는지 표면이 따뜻합니다.",
+      "options": [
+        {
+          "text": "피를 바쳐 제단을 활성화한다 (HP -30 → ATK+5)",
+          "effect": { "type": "stat", "hp": -30, "atk": 5 },
+          "result": "제단이 당신의 피를 받아들이며 전투력이 강화됩니다."
+        },
+        {
+          "text": "마나를 불어넣어 활성화한다 (MP 완충)",
+          "effect": { "type": "stat", "mp": 60 },
+          "result": "제단의 에너지가 마나로 변환되어 흡수됩니다."
+        },
+        {
+          "text": "경계하며 물러난다",
+          "effect": { "type": "stat" },
+          "result": "알 수 없는 것은 건드리지 않는 것이 현명합니다."
+        }
+      ]
+    },
+
+    "fortress_ambush": {
+      "id": "fortress_ambush",
+      "title": "매복 조우",
+      "description": "구석에서 갑자기 정예 병사들이 튀어나옵니다. 전투는 피할 수 없어 보입니다.",
+      "options": [
+        {
+          "text": "맞서 싸운다",
+          "effect": { "type": "combat", "difficulty": 1.15 },
+          "result": "정예 매복 부대와 혈투가 시작됩니다!"
+        },
+        {
+          "text": "빠르게 뒤로 물러나 연막을 치고 도주한다",
+          "effect": { "type": "stat", "hp": -15, "gold": 20 },
+          "result": "도망치며 흩어진 골드를 주웠습니다. 하지만 부상을 입었습니다."
+        },
+        {
+          "text": "[빠른 발] 전력 질주로 따돌린다",
+          "blue": true,
+          "requires": { "skillsAny": ["rolling", "body_slam", "assault"] },
+          "effect": { "type": "stat", "mp": 15 },
+          "result": "기동성을 살려 추격자들을 완벽히 따돌렸습니다."
+        }
+      ]
+    },
+
+    "fortress_medic": {
+      "id": "fortress_medic",
+      "title": "군의관 텐트",
+      "description": "부상병을 돌보는 군의관이 치료 물품을 가득 갖추고 있습니다.",
+      "options": [
+        {
+          "text": "치료를 받는다",
+          "effect": { "type": "stat", "hp": 40 },
+          "result": "군의관이 능숙하게 상처를 처치합니다. HP가 회복됩니다."
+        },
+        {
+          "text": "포션을 요청한다",
+          "effect": { "type": "stat", "item": "minor_potion" },
+          "result": "여분의 하급 포션을 한 개 받았습니다."
+        },
+        {
+          "text": "부상병 치료를 돕고 감사를 받는다",
+          "effect": { "type": "stat", "hp": 25, "gold": 15 },
+          "result": "군의관이 감사를 표하며 보급품을 나눠줍니다."
+        }
+      ]
+    },
+
+    "fortress_market": {
+      "id": "fortress_market",
+      "title": "지하 시장",
+      "description": "요새 지하에 음지의 상인들이 모여 있습니다. 수상하지만 희귀한 물건도 있어 보입니다.",
+      "options": [
+        {
+          "text": "철제 검을 구매한다 (금화 60)",
+          "effect": { "type": "stat", "gold": -60, "item": "iron_sword" },
+          "result": "날이 잘 선 철제 검을 구입했습니다. ATK +10."
+        },
+        {
+          "text": "하급 포션을 구매한다 (금화 20)",
+          "effect": { "type": "stat", "gold": -20, "item": "minor_potion" },
+          "result": "재고가 남아 있던 하급 포션을 구입했습니다."
+        },
+        {
+          "text": "그냥 구경만 한다",
+          "effect": { "type": "stat" },
+          "result": "물건을 둘러보다 빈손으로 나왔습니다."
+        }
+      ]
+    },
+
+    "fortress_rift": {
+      "id": "fortress_rift",
+      "title": "차원 균열 관찰",
+      "description": "벽 한쪽에서 차원 균열이 번지고 있습니다. 무언가 흘러나오는 에너지가 느껴집니다.",
+      "options": [
+        {
+          "text": "균열 에너지를 흡수해 경험치를 얻는다",
+          "effect": { "type": "stat", "exp": 70 },
+          "result": "위험하지만 차원 에너지가 성장의 자양분이 됩니다."
+        },
+        {
+          "text": "균열을 억지로 틀어막는다 (HP -25, 다음 전투 난이도 감소)",
+          "effect": { "type": "stat", "hp": -25, "weakBoss": true },
+          "result": "균열을 막는 데 성공했습니다. 다음 보스가 약화될 것입니다."
+        },
+        {
+          "text": "관찰만 하고 지나간다",
+          "effect": { "type": "stat", "exp": 20 },
+          "result": "안전하게 관찰하며 약간의 지식을 얻었습니다."
+        }
+      ]
+    },
+
+    "fortress_blacksmith": {
+      "id": "fortress_blacksmith",
+      "title": "무기고 대장장이",
+      "description": "은퇴한 대장장이가 혼자 오래된 화로 앞에서 작업하고 있습니다. 오랜 세월의 경험이 느껴집니다.",
+      "options": [
+        {
+          "text": "무기를 연마해 달라고 한다 (ATK +3)",
+          "effect": { "type": "stat", "atk": 3 },
+          "result": "노련한 솜씨로 무기의 날이 날카로워집니다."
+        },
+        {
+          "text": "갑옷을 손봐 달라고 한다 (DEF +3)",
+          "effect": { "type": "stat", "def": 3 },
+          "result": "갑옷의 빈틈이 메워져 방어력이 향상됩니다."
+        },
+        {
+          "text": "골드로 특별 강화를 의뢰한다 (금화 -30, ATK+5 DEF+3)",
+          "effect": { "type": "stat", "gold": -30, "atk": 5, "def": 3 },
+          "result": "장인의 손길로 장비 전체가 강화됩니다."
+        }
+      ]
+    },
+
+    "armory_smuggler": {
+      "id": "armory_smuggler",
+      "title": "밀거래 상인",
+      "description": "창고 구석에서 후드를 쓴 상인이 손짓합니다.",
+      "options": [
+        {
+          "text": "탄약 상자를 살펴본다 (전투)",
+          "effect": { "type": "combat", "difficulty": 1.02 },
+          "result": "상인이 갑자기 총을 겨눕니다!"
+        },
+        {
+          "text": "거래를 거절하고 물러난다",
+          "effect": { "type": "stat" },
+          "result": "상인이 혀를 찹니다. 아무 일도 없었습니다."
+        }
+      ]
+    },
+    "armory_treasure": {
+      "id": "armory_treasure",
+      "title": "불법 캐시",
+      "description": "컨테이너 뒤에 잠긴 금고가 있습니다. 안에서 금속 소리가 납니다.",
+      "options": [
+        {
+          "text": "강제로 연다",
+          "effect": { "type": "stat", "gold": 25 },
+          "result": "금고를 열었습니다! 골드가 가득합니다."
+        },
+        {
+          "text": "그냥 지나간다",
+          "effect": { "type": "stat" },
+          "result": "시간을 아꼈습니다."
+        }
+      ]
+    },
+
+    "armory_drone": {
+      "id": "armory_drone",
+      "title": "고장난 드론",
+      "description": "격납고 구석에 반쯤 분해된 드론이 바닥에 굴러다닙니다. 아직 배터리가 남아 있는 것 같습니다.",
+      "options": [
+        {
+          "text": "드론을 재활성화한다 (전투 — 드론이 공격!)",
+          "effect": { "type": "combat", "difficulty": 0.9 },
+          "result": "드론이 갑자기 전투 모드로 전환됩니다!"
+        },
+        {
+          "text": "부품을 분해해 골드로 판다",
+          "effect": { "type": "stat", "gold": 30 },
+          "result": "부품을 분해해 상인에게 팔아 넘겼습니다."
+        },
+        {
+          "text": "[공학 지식] 안전하게 해킹해 데이터를 빼낸다",
+          "blue": true,
+          "requires": { "skillsAny": ["craft_tool", "perfect_creation", "mining"] },
+          "effect": { "type": "stat", "gold": 25, "exp": 30 },
+          "result": "드론의 전술 데이터를 해킹해 지식과 판매 수익을 얻었습니다."
+        }
+      ]
+    },
+
+    "armory_weapon_rack": {
+      "id": "armory_weapon_rack",
+      "title": "무기 진열대",
+      "description": "정리가 안 된 무기 진열대에 온갖 장비가 걸려 있습니다. 감시가 잠시 소홀합니다.",
+      "options": [
+        {
+          "text": "철제 검을 집어 챙긴다",
+          "effect": { "type": "stat", "item": "iron_sword" },
+          "result": "진열대의 철제 검을 몰래 챙겼습니다."
+        },
+        {
+          "text": "강철 갑옷 부품을 집어 챙긴다",
+          "effect": { "type": "stat", "item": "steel_armor" },
+          "result": "강철 갑옷을 들고 자리를 피했습니다."
+        },
+        {
+          "text": "아무것도 건드리지 않는다",
+          "effect": { "type": "stat" },
+          "result": "괜한 위험을 감수할 필요가 없다고 판단합니다."
+        }
+      ]
+    },
+
+    "armory_test_fire": {
+      "id": "armory_test_fire",
+      "title": "사격 훈련장",
+      "description": "훈련용 표적이 늘어선 사격장입니다. 무기고 교관이 당신을 보며 팔짱을 낍니다.",
+      "options": [
+        {
+          "text": "[사격 스킬] 교관 앞에서 솜씨를 선보인다",
+          "blue": true,
+          "requires": { "skillsAny": ["pistol_shot", "precise_shot", "perfect_aim"] },
+          "effect": { "type": "stat", "gold": 40, "exp": 30 },
+          "result": "교관이 감탄하며 격려금과 함께 실전 경험을 인정합니다."
+        },
+        {
+          "text": "어색하게 시도해 본다",
+          "effect": { "type": "stat", "hp": -10 },
+          "result": "반동을 잘못 버텨 부상을 입었습니다."
+        },
+        {
+          "text": "조용히 뒤돌아 나온다",
+          "effect": { "type": "stat" },
+          "result": "쓸데없는 관심을 끌지 않기로 합니다."
+        }
+      ]
+    },
+
+    "armory_engineer": {
+      "id": "armory_engineer",
+      "title": "정비공 조우",
+      "description": "기름때 범벅의 정비공이 터빈 앞에서 투덜대고 있습니다. 부품이 부족한 것 같습니다.",
+      "options": [
+        {
+          "text": "수리를 도와준다 (MP 완충)",
+          "effect": { "type": "stat", "mp": 50 },
+          "result": "협력 작업으로 터빈이 가동됩니다. 차원 에너지가 마나를 보충합니다."
+        },
+        {
+          "text": "공구를 보조해 주고 보상을 받는다 (DEF +3)",
+          "effect": { "type": "stat", "def": 3 },
+          "result": "정비공이 감사의 표시로 보강 부품을 장비에 덧댑니다."
+        },
+        {
+          "text": "바쁜 척하며 지나친다",
+          "effect": { "type": "stat" },
+          "result": "정비공의 원망 섞인 시선을 등 뒤로 받으며 자리를 피합니다."
+        }
+      ]
+    },
+
+    "armory_scrap": {
+      "id": "armory_scrap",
+      "title": "고철 더미",
+      "description": "폐기된 장비들이 산더미처럼 쌓여 있습니다. 가끔 쓸만한 부품이 나온다는 소문이 있습니다.",
+      "options": [
+        {
+          "text": "더미를 뒤진다 (함정 위험)",
+          "effect": { "type": "stat", "gold": 30, "hp": -8 },
+          "result": "날카로운 파편에 긁혔지만 숨겨진 골드 꾸러미를 찾았습니다."
+        },
+        {
+          "text": "겉면만 훑는다",
+          "effect": { "type": "stat", "gold": 10 },
+          "result": "드러난 부분에서 소액의 골드를 건졌습니다."
+        },
+        {
+          "text": "지나친다",
+          "effect": { "type": "stat" },
+          "result": "오래된 기름 냄새를 맡으며 자리를 피합니다."
+        }
+      ]
+    },
+
+    "armory_prototype": {
+      "id": "armory_prototype",
+      "title": "시험 무기",
+      "description": "봉인 테이프가 붙은 실험용 장비함이 눈에 띕니다. '위험 - 미검증 프로토타입'이라는 딱지가 붙어 있습니다.",
+      "options": [
+        {
+          "text": "개봉해서 사용해 본다 (HP -25, 랜덤 강화)",
+          "effect": { "type": "stat", "hp": -25, "atk": 7, "def": 4 },
+          "result": "폭발적인 에너지가 분출되며 장비가 강화되었습니다. 부상은 감수해야 했습니다."
+        },
+        {
+          "text": "조심스럽게 관찰만 한다",
+          "effect": { "type": "stat", "exp": 35 },
+          "result": "설계도를 분석하며 전술 지식을 쌓았습니다."
+        },
+        {
+          "text": "접근 금지 구역이니 멀리한다",
+          "effect": { "type": "stat" },
+          "result": "괜한 사고를 피하기로 합니다."
+        }
+      ]
+    },
+
+    "armory_trap": {
+      "id": "armory_trap",
+      "title": "보안 함정",
+      "description": "통로 바닥에 희미한 레이저 선이 보입니다. 군사 급의 보안 함정입니다.",
+      "options": [
+        {
+          "text": "[기동 스킬] 날쌔게 통과한다",
+          "blue": true,
+          "requires": { "skillsAny": ["rolling", "assault", "body_slam"] },
+          "effect": { "type": "stat", "mp": 10 },
+          "result": "익숙한 기동으로 레이저를 피해 통과했습니다."
+        },
+        {
+          "text": "천천히 발을 디뎌 본다",
+          "effect": { "type": "stat", "hp": -30 },
+          "result": "함정이 격발되어 강한 충격을 받았습니다."
+        },
+        {
+          "text": "우회로를 찾는다",
+          "effect": { "type": "stat", "hp": -5 },
+          "result": "우회로를 찾았지만 좁아서 긁힘 부상을 입었습니다."
+        }
+      ]
+    },
+
+    "armory_intel": {
+      "id": "armory_intel",
+      "title": "기밀 문서",
+      "description": "관리 서버가 열린 채 방치되어 있습니다. 다음 보스의 작전 계획이 담긴 파일이 눈에 들어옵니다.",
+      "options": [
+        {
+          "text": "파일을 열람해 보스 약점을 파악한다",
+          "effect": { "type": "stat", "weakBoss": true },
+          "result": "차원의 지배자의 약점 정보를 파악했습니다. 다음 보스 전투가 유리해질 것입니다."
+        },
+        {
+          "text": "파일을 팔아 골드를 받는다",
+          "effect": { "type": "stat", "gold": 45 },
+          "result": "정보를 지하 시장에 팔아 상당한 골드를 받았습니다."
+        },
+        {
+          "text": "건드리지 않는다",
+          "effect": { "type": "stat" },
+          "result": "개인 정보 침해는 선을 넘는 것이라 판단합니다."
+        }
+      ]
+    }
+  },
+  "random_pools": {
+    "chunyang_fortress": [
+      "fortress_patrol",
+      "fortress_rumor",
+      "fortress_library",
+      "fortress_prisoner",
+      "fortress_altar",
+      "fortress_ambush",
+      "fortress_medic",
+      "fortress_market",
+      "fortress_rift",
+      "fortress_blacksmith"
+    ],
+    "pani_armory": [
+      "armory_smuggler",
+      "armory_drone",
+      "armory_weapon_rack",
+      "armory_test_fire",
+      "armory_engineer",
+      "armory_scrap",
+      "armory_prototype",
+      "armory_trap",
+      "armory_intel"
+    ]
+  },
+  "treasure_pools": {
+    "chunyang_fortress": ["fortress_treasure_find"],
+    "pani_armory": ["armory_treasure"]
+  }
+}

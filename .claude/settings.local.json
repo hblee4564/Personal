@@ -3,7 +3,19 @@
     "allow": [
       "mcp__claude_ai_Notion__notion-search",
       "mcp__claude_ai_Notion__notion-fetch",
-      "WebFetch(domain:claude.ai)"
+      "WebFetch(domain:claude.ai)",
+      "Bash(node -e \"const http=require\\('http'\\);const req=http.get\\('http://localhost:8000/',r=>{console.log\\('서버 상태:',r.statusCode\\);r.destroy\\(\\);}\\).on\\('error',\\(\\)=>console.log\\('서버 꺼져있음'\\)\\);\")",
+      "Bash(node test-validate.js)",
+      "Bash(node -e ':*)",
+      "Bash(netstat -ano)",
+      "Bash(curl -s \"http://localhost:8000/data/skills.json\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\('shield_bash:', d['shield_bash']['effect']\\); print\\('wild_instinct desc:', d['wild_instinct']['description']\\)\")",
+      "Bash(curl -s \"http://localhost:8000/js/engine/combat.js\")",
+      "Bash(wmic process:*)",
+      "Bash(curl -s \"http://localhost:8000/js/main.js\")",
+      "Bash(curl -s \"http://localhost:8000/\")",
+      "Bash(curl -sv \"http://localhost:8000/data/skills.json\")",
+      "Bash(curl -sv \"http://localhost:8000/js/engine/combat.js\")"
     ]
   }
 }

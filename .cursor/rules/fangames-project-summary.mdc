@@ -1,0 +1,28 @@
+---
+description: FanGames 변경 시 project_summary.md 동기화 (진행 문서 SSoT)
+globs: FanGames/**
+alwaysApply: false
+---
+
+# FanGames — `project_summary.md` 자동 갱신
+
+`FanGames/`에서 작업할 때는 아래를 따른다.
+
+## 언제 갱신하는가
+
+다음에 해당하면 **같은 작업 세션(또는 커밋) 안에서** [FanGames/project_summary.md](FanGames/project_summary.md)를 수정한다.
+
+- 새 기능·시스템·데이터(JSON)·플로우·밸런스·버그픽스로 **플레이어나 개발자가 알아야 할 변화**가 생긴 경우
+- 테스트·검증 방식이 바뀐 경우 (`test-validate.js` 항목 수 등)
+
+다음은 **생략 가능**: 오타, 공백, 주석만, 파일명만 변경(링크만 맞추면 됨).
+
+## 무엇을 고치는가
+
+1. 문서 상단 **`최종 갱신`** 날짜를 사용자 환경의 오늘 날짜로 맞춘다.
+2. **`## 변경 이력 (Changelog)`** 표에 **한 줄** 이상 추가한다 (날짜 + 한 문장 요약).
+3. 필요하면 **§1 한눈에 보는 현재 상태**, **§5 한계**, **§6 다음 단계**를 실제 코드와 일치하도록 수정한다.
+
+## 단일 원본
+
+게임 **진행·기능 요약**의 SSoT는 **`FanGames/project_summary.md`** 뿐이다. 저장소 루트 `PROGRESS.md`는 체크리스트·워크플로용이며, 상세 요약은 중복 작성하지 않고 위 파일로 링크한다.

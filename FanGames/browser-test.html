@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>천타버스 어드벤처 - 브라우저 테스트</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/combat.css">
+    <style>
+        .test-panel {
+            background: rgba(20, 20, 20, 0.9);
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .test-title {
+            color: #d4af37;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .test-section {
+            margin: 15px 0;
+            padding: 10px;
+            border-left: 3px solid #1abc9c;
+            background: rgba(26, 188, 156, 0.05);
+        }
+        .test-item {
+            padding: 8px;
+            margin: 5px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .pass { color: #20c997; }
+        .fail { color: #ff5252; }
+        .warn { color: #ffc107; }
+        button {
+            background: #1abc9c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 1rem;
+        }
+        button:hover {
+            background: #16a085;
+        }
+        #test-output {
+            max-height: 300px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body style="background: #1a1a1a; color: #e0e0e0; font-family: Arial, sans-serif;">
+    <div class="test-panel">
+        <div class="test-title">🧪 천타버스 어드벤처 - 게임 테스트</div>
+        
+        <div class="test-section">
+            <h3 style="color: #1abc9c; margin-top: 0;">📋 테스트 항목</h3>
+            <button onclick="testModuleImports()">1️⃣ 모듈 임포트 검증</button>
+            <button onclick="testGameState()">2️⃣ 게임 상태 검증</button>
+            <button onclick="testIconsModule()">3️⃣ 아이콘 모듈 검증</button>
+            <button onclick="testUIRendering()">4️⃣ UI 렌더링 검증</button>
+            <button onclick="testCombatRendering()">5️⃣ 전투 UI 검증</button>
+            <button onclick="testAnimations()">6️⃣ 애니메이션 검증</button>
+            <button onclick="runFullTest()">▶️ 전체 테스트 실행</button>
+            <button onclick="launchGame()">🎮 게임 시작</button>
+        </div>
+        
+        <div class="test-section">
+            <h3 style="color: #1abc9c; margin-top: 0;">📊 테스트 결과</h3>
+            <div id="test-output">테스트 결과가 여기에 표시됩니다...</div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { GameState } from './js/state.js';
+        import { getItemIcon, getEnemyIcon, getCharacterPortrait } from './js/utils/icons.js';
+
+        window.output = document.getElementById('test-output');
+        window.log = (msg, type = 'info') => {
+            const timestamp = new Date().toLocaleTimeString('ko-KR');
+            const prefix = type === 'pass' ? '✅' : type === 'fail' ? '❌' : type === 'warn' ? '⚠️' : 'ℹ️';
+            const line = `[${timestamp}] ${prefix} ${msg}`;
+            window.output.innerHTML += line + '<br>';
+            window.output.scrollTop = window.output.scrollHeight;
+        };
+
+        window.testModuleImports = function() {
+            window.output.innerHTML = '';
+            window.log('모듈 임포트 검증 시작...', 'info');
+            
+            try {
+                // GameState 검증
+                if (GameState && typeof GameState === 'object') {
+                    window.log('✓ GameState 모듈 로드 성공', 'pass');
+                } else {
+                    window.log('✗ GameState 모듈 로드 실패', 'fail');
+                }
+
+                // 아이콘 함수 검증
+                if (typeof getItemIcon === 'function') {
+                    window.log('✓ getItemIcon 함수 로드 성공', 'pass');
+                } else {
+                    window.log('✗ getItemIcon 함수 로드 실패', 'fail');
+                }
+
+                if (typeof getEnemyIcon === 'function') {
+                    window.log('✓ getEnemyIcon 함수 로드 성공', 'pass');
+                } else {
+                    window.log('✗ getEnemyIcon 함수 로드 실패', 'fail');
+                }
+
+                if (typeof getCharacterPortrait === 'function') {
+                    window.log('✓ getCharacterPortrait 함수 로드 성공', 'pass');
+                } else {
+                    window.log('✗ getCharacterPortrait 함수 로드 실패', 'fail');
+                }
+
+                window.log('모듈 임포트 검증 완료!', 'info');
+            } catch (error) {
+                window.log(`✗ 오류: ${error.message}`, 'fail');
+            }
+        };
+
+        window.testGameState = function() {
+            window.output.innerHTML = '';
+            window.log('게임 상태 검증 시작...', 'info');
+            
+            try {
+                // GameState 속성 검증
+                const requiredProps = ['player', 'run', 'mode'];
+                let allPresent = true;
+
+                requiredProps.forEach(prop => {
+                    if (GameState[prop] !== undefined) {
+                        window.log(`✓ GameState.${prop} 존재`, 'pass');
+                    } else {
+                        window.log(`✗ GameState.${prop} 누락`, 'fail');
+                        allPresent = false;
+                    }
+                });
+
+                if (allPresent) {
+                    window.log('게임 상태 검증 완료!', 'pass');
+                } else {
+                    window.log('일부 속성이 누락되었습니다.', 'warn');
+                }
+            } catch (error) {
+                window.log(`✗ 오류: ${error.message}`, 'fail');
+            }
+        };
+
+        window.testIconsModule = function() {
+            window.output.innerHTML = '';
+            window.log('아이콘 모듈 검증 시작...', 'info');
+            
+            try {
+                // 아이템 아이콘 테스트
+                const swordIcon = getItemIcon('sword');
+                if (swordIcon && swordIcon.emoji) {
+                    window.log(`✓ 아이템 아이콘 테스트: 검 = ${swordIcon.emoji}`, 'pass');
+                } else {
+                    window.log('✗ 아이템 아이콘 조회 실패', 'fail');
+                }
+
+                // 적 아이콘 테스트
+                const guardIcon = getEnemyIcon('guard');
+                if (guardIcon && guardIcon.emoji) {
+                    window.log(`✓ 적 아이콘 테스트: 경비병 = ${guardIcon.emoji}`, 'pass');
+                } else {
+                    window.log('✗ 적 아이콘 조회 실패', 'fail');
+                }
+
+                // 캐릭터 포트레이트 테스트
+                const charPortrait = getCharacterPortrait('chunyang');
+                if (charPortrait && charPortrait.emoji) {
+                    window.log(`✓ 캐릭터 포트레이트 테스트: 천양 = ${charPortrait.emoji}`, 'pass');
+                } else {
+                    window.log('✗ 캐릭터 포트레이트 조회 실패', 'fail');
+                }
+
+                window.log('아이콘 모듈 검증 완료!', 'pass');
+            } catch (error) {
+                window.log(`✗ 오류: ${error.message}`, 'fail');
+            }
+        };
+
+        window.testUIRendering = function() {
+            window.output.innerHTML = '';
+            window.log('UI 렌더링 검증 시작...', 'info');
+            
+            try {
+                // 필수 DOM 요소 검증
+                const elements = [
+                    'start-menu',
+                    'inventory-bar',
+                    'item-slots',
+                    'status-bar',
+                    'char-portrait'
+                ];
+
+                elements.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        window.log(`✓ DOM 요소 #${id} 존재`, 'pass');
+                    } else {
+                        window.log(`✗ DOM 요소 #${id} 누락`, 'fail');
+                    }
+                });
+
+                // CSS 클래스 검증
+                const cssClasses = [
+                    '.slot',
+                    '.filled',
+                    '.empty',
+                    '.item-tooltip',
+                    '.item-count-badge'
+                ];
+
+                const stylesheet = document.styleSheets;
+                cssClasses.forEach(cls => {
+                    let found = false;
+                    for (let sheet of stylesheet) {
+                        try {
+                            for (let rule of sheet.cssRules) {
+                                if (rule.selectorText && rule.selectorText.includes(cls.substring(1))) {
+                                    found = true;
+                                    break;
+                                }
+                            }
+                        } catch (e) { }
+                    }
+                    if (found) {
+                        window.log(`✓ CSS 클래스 ${cls} 정의됨`, 'pass');
+                    } else {
+                        window.log(`⚠️ CSS 클래스 ${cls} 찾을 수 없음`, 'warn');
+                    }
+                });
+
+                window.log('UI 렌더링 검증 완료!', 'pass');
+            } catch (error) {
+                window.log(`✗ 오류: ${error.message}`, 'fail');
+            }
+        };
+
+        window.testCombatRendering = function() {
+            window.output.innerHTML = '';
+            window.log('전투 UI 검증 시작...', 'info');
+            
+            try {
+                const combatElements = [
+                    'player-combat-pos',
+                    'enemy-combat-pos',
+                    'skill-cards',
+                    'combat-view'
+                ];
+
+                combatElements.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        window.log(`✓ 전투 UI 요소 #${id} 존재`, 'pass');
+                    } else {
+                        window.log(`✗ 전투 UI 요소 #${id} 누락`, 'fail');
+                    }
+                });
+
+                window.log('전투 UI 검증 완료!', 'pass');
+            } catch (error) {
+                window.log(`✗ 오류: ${error.message}`, 'fail');
+            }
+        };
+
+        window.testAnimations = function() {
+            window.output.innerHTML = '';
+            window.log('애니메이션 검증 시작...', 'info');
+            
+            try {
+                const animations = [
+                    'playerAttack',
+                    'playerHit',
+                    'enemyAttack',
+                    'enemyHit'
+                ];
+
+                const styleSheets = document.styleSheets;
+                animations.forEach(anim => {
+                    let found = false;
+                    for (let sheet of styleSheets) {
+                        try {
+                            for (let rule of sheet.cssRules) {
+                                if (rule.name === anim) {
+                                    found = true;
+                                    break;
+                                }
+                            }
+                        } catch (e) { }
+                    }
+                    if (found) {
+                        window.log(`✓ @keyframes ${anim} 정의됨`, 'pass');
+                    } else {
+                        window.log(`⚠️ @keyframes ${anim} 찾을 수 없음`, 'warn');
+                    }
+                });
+
+                window.log('애니메이션 검증 완료!', 'pass');
+            } catch (error) {
+                window.log(`✗ 오류: ${error.message}`, 'fail');
+            }
+        };
+
+        window.runFullTest = function() {
+            window.output.innerHTML = '';
+            window.log('========== 전체 테스트 시작 ==========', 'info');
+            
+            setTimeout(() => {
+                window.testModuleImports();
+                setTimeout(() => {
+                    window.testGameState();
+                    setTimeout(() => {
+                        window.testIconsModule();
+                        setTimeout(() => {
+                            window.testUIRendering();
+                            setTimeout(() => {
+                                window.testCombatRendering();
+                                setTimeout(() => {
+                                    window.testAnimations();
+                                    setTimeout(() => {
+                                        window.log('========== 전체 테스트 완료 ==========', 'pass');
+                                    }, 500);
+                                }, 500);
+                            }, 500);
+                        }, 500);
+                    }, 500);
+                }, 500);
+            }, 500);
+        };
+
+        window.launchGame = function() {
+            window.log('게임 시작 준비 중...', 'info');
+            try {
+                // 실제 게임 파일 로드
+                const script = document.createElement('script');
+                script.type = 'module';
+                script.src = './js/main.js';
+                document.body.appendChild(script);
+                window.log('게임이 로드되었습니다! 메인 창을 확인하세요.', 'pass');
+                setTimeout(() => {
+                    window.log('💡 팁: 브라우저 콘솔(F12)에서 게임 로그를 확인할 수 있습니다.', 'info');
+                }, 1000);
+            } catch (error) {
+                window.log(`✗ 게임 로드 실패: ${error.message}`, 'fail');
+            }
+        };
+
+        // 페이지 로드 시 자동 테스트
+        window.addEventListener('load', () => {
+            window.log('🧪 테스트 페이지 로드 완료. 위의 버튼을 클릭하여 테스트를 시작하세요!', 'info');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+{
+  "ear_mallet": {
+    "id": "ear_mallet",
+    "name": "귀망치",
+    "category": "basic",
+    "description": "무겁게 내리쳐 공격력의 100%만큼 물리 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "shield_bash": {
+    "id": "shield_bash",
+    "name": "방패 강타",
+    "category": "common",
+    "description": "방패로 적을 강타해 공격력의 80%만큼 물리 피해를 입히고 쉴드 50을 생성합니다.",
+    "mp": 10,
+    "effect": { "type": "damage", "multiplier": 0.8, "grant_shield": 50 }
+  },
+  "bloody_scratch": {
+    "id": "bloody_scratch",
+    "name": "피의 할퀴기",
+    "category": "basic",
+    "description": "날카로운 손톱으로 할퀴어 공격력의 100%만큼 물리 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "pistol_shot": {
+    "id": "pistol_shot",
+    "name": "권총 사격",
+    "category": "basic",
+    "description": "권총을 발사하여 공격력의 100%만큼 물리 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "tail_swing": {
+    "id": "tail_swing",
+    "name": "꼬리 휘두르기",
+    "category": "basic",
+    "description": "거대한 꼬리를 휘둘러 공격력의 100%만큼 물리 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "sound_wave": {
+    "id": "sound_wave",
+    "name": "음파 공격",
+    "category": "basic",
+    "description": "불협화음을 내보내 공격력의 100%만큼 마법 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "lunar_bolt": {
+    "id": "lunar_bolt",
+    "name": "달빛 화살",
+    "category": "basic",
+    "description": "응축된 달빛을 쏘아 공격력의 100%만큼 마법 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "holy_smite": {
+    "id": "holy_smite",
+    "name": "성스러운 강타",
+    "category": "basic",
+    "description": "성스러운 빛의 힘으로 공격력의 100%만큼 마법 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "wrench_swing": {
+    "id": "wrench_swing",
+    "name": "렌치 휘두르기",
+    "category": "basic",
+    "description": "묵직한 렌치를 휘둘러 공격력의 100%만큼 물리 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "body_slam": {
+    "id": "body_slam",
+    "name": "몸통 박치기",
+    "category": "basic",
+    "description": "빠른 속도로 돌진하여 공격력의 100%만큼 물리 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "bee_sting": {
+    "id": "bee_sting",
+    "name": "벌침 쏘기",
+    "category": "basic",
+    "description": "벌침을 날려 공격력의 100%만큼 물리 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "mic_toss": {
+    "id": "mic_toss",
+    "name": "마이크 던지기",
+    "category": "basic",
+    "description": "마이크를 정확히 던져 공격력의 100%만큼 물리 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "claw_swipe": {
+    "id": "claw_swipe",
+    "name": "발톱 베기",
+    "category": "basic",
+    "description": "야생의 발톱으로 베어 공격력의 100%만큼 물리 피해를 입힙니다.",
+    "mp": 0,
+    "effect": { "type": "damage", "multiplier": 1.0 }
+  },
+  "flee": {
+    "id": "flee",
+    "name": "도망치기",
+    "category": "system",
+    "description": "",
+    "mp": 0,
+    "effect": { "type": "flee" }
+  },
+  "shield_boost": {
+    "id": "shield_boost",
+    "name": "방패 강화",
+    "category": "common",
+    "description": "쉴드를 200 생성합니다.",
+    "mp": 30,
+    "effect": { "type": "shield", "value": 200 }
+  },
+  "taunt": {
+    "id": "taunt",
+    "name": "도발",
+    "category": "rare",
+    "description": "도발로 적의 주의를 끌어 쉴드 120을 생성합니다.",
+    "mp": 50,
+    "effect": { "type": "shield", "value": 120 }
+  },
+  "focused_fire": {
+    "id": "focused_fire",
+    "name": "일점사",
+    "category": "legendary",
+    "description": "쉴드 100을 소비하여 300% 피해를 입힙니다.",
+    "mp": 100,
+    "effect": { "type": "damage", "multiplier": 3.0, "consume_shield": 100 }
+  },
+  "precise_shot": {
+    "id": "precise_shot",
+    "name": "집중 사격",
+    "category": "common",
+    "description": "적에게 150% 피해를 입힙니다. 정확도 100%.",
+    "mp": 25,
+    "effect": { "type": "damage", "multiplier": 1.5, "accuracy": 1.0 }
+  },
+  "ammo_change": {
+    "id": "ammo_change",
+    "name": "탄종 변경",
+    "category": "rare",
+    "description": "관통탄을 장전하여 적의 방어력을 50% 무시하고 공격력의 120% 피해를 입힙니다.",
+    "mp": 35,
+    "effect": { "type": "damage", "multiplier": 1.2, "ignore_def": 0.5 }
+  },
+  "perfect_aim": {
+    "id": "perfect_aim",
+    "name": "완벽한 조준",
+    "category": "legendary",
+    "description": "250% 피해를 입히고 적의 방어력을 50% 무시합니다.",
+    "mp": 60,
+    "effect": { "type": "damage", "multiplier": 2.5, "ignore_def": 0.5 }
+  },
+  "summon_bee": {
+    "id": "summon_bee",
+    "name": "벌 떼 공격",
+    "category": "common",
+    "description": "벌 떼를 날려보내 3턴간 매 턴 22의 화상 피해를 입힙니다.",
+    "mp": 30,
+    "effect": { "type": "burn", "damage": 22, "turns": 3 }
+  },
+  "hive_boost": {
+    "id": "hive_boost",
+    "name": "벌집 강화",
+    "category": "rare",
+    "description": "벌집의 기운을 모아 2턴간 공격 피해를 150% 증가시킵니다.",
+    "mp": 50,
+    "effect": { "type": "strengthen", "multiplier": 1.5, "turns": 2 }
+  },
+  "bee_explosion": {
+    "id": "bee_explosion",
+    "name": "벌의 폭발",
+    "category": "legendary",
+    "description": "맹렬한 벌떼가 일제히 폭발하여 공격력의 280% 피해를 입힙니다.",
+    "mp": 80,
+    "effect": { "type": "damage", "multiplier": 2.8 }
+  },
+  "blood_thirst": {
+    "id": "blood_thirst",
+    "name": "피의 갈증",
+    "category": "common",
+    "description": "공격 데미지의 30%만큼 HP를 회복합니다.",
+    "mp": 20,
+    "effect": { "type": "lifesteal", "ratio": 0.3 }
+  },
+  "mad_bite": {
+    "id": "mad_bite",
+    "name": "광기의 물기",
+    "category": "rare",
+    "description": "150% 데미지를 입히고 데미지의 50%를 흡혈합니다.",
+    "mp": 40,
+    "effect": { "type": "damage", "multiplier": 1.5, "lifesteal": 0.5 }
+  },
+  "absolute_rule": {
+    "id": "absolute_rule",
+    "name": "절대 지배",
+    "category": "legendary",
+    "description": "적 현재 HP의 30%를 흡수합니다.",
+    "mp": 70,
+    "effect": { "type": "hp_drain", "ratio": 0.3 }
+  },
+  "tail_whip": {
+    "id": "tail_whip",
+    "name": "꼬리 채찍",
+    "category": "common",
+    "description": "꼬리로 날카롭게 채찍질하여 공격력의 110% 피해를 입힙니다.",
+    "mp": 20,
+    "effect": { "type": "damage", "multiplier": 1.1 }
+  },
+  "mirage": {
+    "id": "mirage",
+    "name": "환상",
+    "category": "rare",
+    "description": "환영을 펼쳐 쉴드 150을 생성합니다.",
+    "mp": 40,
+    "effect": { "type": "shield", "value": 150 }
+  },
+  "perfect_deception": {
+    "id": "perfect_deception",
+    "name": "완벽한 속임수",
+    "category": "legendary",
+    "description": "완벽한 속임수로 3턴간 적이 받는 피해를 160%로 증가시킵니다.",
+    "mp": 80,
+    "effect": { "type": "vulnerable", "multiplier": 1.6, "turns": 3 }
+  },
+  "curse_song": {
+    "id": "curse_song",
+    "name": "저주 노래",
+    "category": "common",
+    "description": "적에게 저주 스택을 1 쌓습니다. 저주는 매 턴 15의 고정 피해를 입힙니다.",
+    "mp": 25,
+    "effect": { "type": "dot", "stack": "curse", "damage": 15 }
+  },
+  "malignant_range": {
+    "id": "malignant_range",
+    "name": "악성 음역",
+    "category": "rare",
+    "description": "저주 스택 2개당 적 전체에게 20의 피해를 입힙니다.",
+    "mp": 45,
+    "effect": { "type": "damage_per_stack", "stack": "curse", "damage_per_pair": 20 }
+  },
+  "judgment_voice": {
+    "id": "judgment_voice",
+    "name": "심판의 음성",
+    "category": "legendary",
+    "description": "저주 스택 4개를 소비하여 200% 피해를 입히고 모든 저주를 제거합니다.",
+    "mp": 70,
+    "effect": { "type": "damage", "multiplier": 2.0, "consume_stack": "curse", "amount": 4 }
+  },
+  "ice_arrow": {
+    "id": "ice_arrow",
+    "name": "얼음 화살",
+    "category": "common",
+    "description": "얼음 화살을 발사하여 2턴간 취약 상태(받는 피해 120%)를 부여합니다.",
+    "mp": 30,
+    "effect": { "type": "vulnerable", "multiplier": 1.2, "turns": 2 }
+  },
+  "wind_cut": {
+    "id": "wind_cut",
+    "name": "바람 참기",
+    "category": "rare",
+    "description": "칼날 같은 바람으로 적을 베어 공격력의 150% 피해를 입힙니다.",
+    "mp": 40,
+    "effect": { "type": "damage", "multiplier": 1.5 }
+  },
+  "absolute_zero": {
+    "id": "absolute_zero",
+    "name": "절대 영도",
+    "category": "legendary",
+    "description": "적에게 280% 피해를 입히고 1턴간 빙결 상태로 만듭니다.",
+    "mp": 80,
+    "effect": { "type": "damage", "multiplier": 2.8, "status": "freeze", "duration": 1 }
+  },
+  "light_of_recovery": {
+    "id": "light_of_recovery",
+    "name": "회복의 빛",
+    "category": "common",
+    "description": "자신의 HP를 50 회복합니다.",
+    "mp": 20,
+    "effect": { "type": "heal", "value": 50 }
+  },
+  "wide_heal": {
+    "id": "wide_heal",
+    "name": "광역 치유",
+    "category": "rare",
+    "description": "모든 아군(소환수 포함)의 HP를 40 회복합니다.",
+    "mp": 50,
+    "effect": { "type": "heal_all", "value": 40 }
+  },
+  "divine_defense": {
+    "id": "divine_defense",
+    "name": "신성한 방어",
+    "category": "legendary",
+    "description": "신성한 빛으로 쉴드 250을 생성합니다.",
+    "mp": 70,
+    "effect": { "type": "shield", "value": 250 }
+  },
+  "mining": {
+    "id": "mining",
+    "name": "채광",
+    "category": "common",
+    "description": "광물에서 치유 성분을 추출하여 HP를 60 회복합니다.",
+    "mp": 15,
+    "effect": { "type": "heal", "value": 60 }
+  },
+  "craft_tool": {
+    "id": "craft_tool",
+    "name": "도구 제작",
+    "category": "rare",
+    "description": "방어 도구를 제작하여 쉴드 200을 생성합니다.",
+    "mp": 60,
+    "effect": { "type": "shield", "value": 200 }
+  },
+  "perfect_creation": {
+    "id": "perfect_creation",
+    "name": "완벽한 창조물",
+    "category": "legendary",
+    "description": "완벽한 무기를 제작하여 3턴간 공격 피해를 175% 증가시킵니다.",
+    "mp": 100,
+    "effect": { "type": "strengthen", "multiplier": 1.75, "turns": 3 }
+  },
+  "rolling": {
+    "id": "rolling",
+    "name": "구르기",
+    "category": "common",
+    "description": "구르기 게이지를 20 충전합니다.",
+    "mp": 20,
+    "effect": { "type": "gain_stack", "stack": "rolling", "amount": 20 }
+  },
+  "assault": {
+    "id": "assault",
+    "name": "돌격",
+    "category": "rare",
+    "description": "전방으로 돌격하여 경로상의 적에게 150% 피해를 입힙니다.",
+    "mp": 40,
+    "effect": { "type": "damage", "multiplier": 1.5, "aoe": "line" }
+  },
+  "earth_shatter": {
+    "id": "earth_shatter",
+    "name": "대지 분쇄",
+    "category": "legendary",
+    "description": "구르기 게이지 100을 소비하여 적 전체에게 200% 피해를 입힙니다.",
+    "mp": 70,
+    "effect": { "type": "damage", "multiplier": 2.0, "consume_stack": "rolling", "amount": 100, "aoe": "all" }
+  },
+  "cheer_song": {
+    "id": "cheer_song",
+    "name": "응원 노래",
+    "category": "common",
+    "description": "힘찬 응원가로 2턴간 공격 피해를 125% 증가시킵니다.",
+    "mp": 25,
+    "effect": { "type": "strengthen", "multiplier": 1.25, "turns": 2 }
+  },
+  "harmony": {
+    "id": "harmony",
+    "name": "하모니",
+    "category": "rare",
+    "description": "아름다운 하모니로 HP를 90 회복합니다.",
+    "mp": 50,
+    "effect": { "type": "heal", "value": 90 }
+  },
+  "final_chorus": {
+    "id": "final_chorus",
+    "name": "최종 합창",
+    "category": "legendary",
+    "description": "최종 합창의 폭발적인 파동으로 공격력의 300% 피해를 입힙니다.",
+    "mp": 80,
+    "effect": { "type": "damage", "multiplier": 3.0 }
+  },
+  "wild_instinct": {
+    "id": "wild_instinct",
+    "name": "야생 본능",
+    "category": "common",
+    "description": "처음엔 공격력의 120% 피해. 사용할수록 5%씩 증가, 최대 135%까지 (3중첩). 중첩은 스테이지 이동 시 초기화.",
+    "mp": 20,
+    "effect": { "type": "damage", "multiplier": 1.2, "passive": "wild_instinct_stack" }
+  },
+  "wolf_howl": {
+    "id": "wolf_howl",
+    "name": "늑대 울음",
+    "category": "rare",
+    "description": "야성의 포효로 공격력의 200% 피해를 입힙니다.",
+    "mp": 40,
+    "effect": { "type": "damage", "multiplier": 2.0 }
+  },
+  "strongest_wolf": {
+    "id": "strongest_wolf",
+    "name": "최강의 늑대",
+    "category": "legendary",
+    "description": "최강의 늑대 정신으로 3턴간 공격 피해를 175% 증가시킵니다.",
+    "mp": 70,
+    "effect": { "type": "strengthen", "multiplier": 1.75, "turns": 3 }
+  },
+
+  "fire_brand": {
+    "id": "fire_brand",
+    "name": "화염 낙인",
+    "category": "common",
+    "description": "적에게 불꽃 낙인을 새겨 3턴간 매 턴 18의 화상 피해를 입힙니다.",
+    "mp": 30,
+    "effect": { "type": "burn", "damage": 18, "turns": 3 }
+  },
+  "inferno_seal": {
+    "id": "inferno_seal",
+    "name": "업화의 인장",
+    "category": "rare",
+    "description": "강렬한 불꽃으로 적을 태워 4턴간 매 턴 28의 화상 피해를 입힙니다.",
+    "mp": 50,
+    "effect": { "type": "burn", "damage": 28, "turns": 4 }
+  },
+  "ice_lance": {
+    "id": "ice_lance",
+    "name": "얼음 창",
+    "category": "common",
+    "description": "얼음 창을 던져 적을 1턴간 빙결 상태로 만듭니다. 행동 불가.",
+    "mp": 35,
+    "effect": { "type": "freeze", "turns": 1 }
+  },
+  "war_cry": {
+    "id": "war_cry",
+    "name": "전투 함성",
+    "category": "common",
+    "description": "결의에 찬 함성을 질러 2턴간 자신의 공격 피해를 125% 증가시킵니다.",
+    "mp": 25,
+    "effect": { "type": "strengthen", "multiplier": 1.25, "turns": 2 }
+  },
+  "expose_weakness": {
+    "id": "expose_weakness",
+    "name": "약점 노출",
+    "category": "common",
+    "description": "적의 방어 허점을 찾아내어 2턴간 적이 받는 피해를 130%로 증가시킵니다.",
+    "mp": 30,
+    "effect": { "type": "vulnerable", "multiplier": 1.3, "turns": 2 }
+  },
+  "berserker_rage": {
+    "id": "berserker_rage",
+    "name": "광전사의 분노",
+    "category": "rare",
+    "description": "폭발적인 분노로 3턴간 공격 피해를 150% 증가시킵니다.",
+    "mp": 45,
+    "effect": { "type": "strengthen", "multiplier": 1.5, "turns": 3 }
+  },
+  "expose_all": {
+    "id": "expose_all",
+    "name": "완전 노출",
+    "category": "rare",
+    "description": "적의 모든 방어를 허물어 3턴간 적이 받는 피해를 150%로 증가시킵니다.",
+    "mp": 45,
+    "effect": { "type": "vulnerable", "multiplier": 1.5, "turns": 3 }
+  }
+}
