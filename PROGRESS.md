@@ -1,9 +1,21 @@
-> **게임 진행·기능 요약 (단일 문서, SSoT):** [FanGames/project_summary.md](FanGames/project_summary.md)  
-> `FanGames/`에서 진행 사항이 생기면 위 문서의 **최종 갱신** 날짜와 **변경 이력(Changelog)** 를 함께 업데이트합니다. Cursor에서 `FanGames/**` 작업 시 적용되는 규칙: [`.cursor/rules/fangames-project-summary.mdc`](.cursor/rules/fangames-project-summary.mdc).
+> **어드벤처 진행·기능 요약 (단일 문서, SSoT):** [FanGames/adventure/project_summary.md](FanGames/adventure/project_summary.md)  
+> `FanGames/adventure/`에서 진행 사항이 생기면 위 문서의 **최종 갱신** 날짜와 **변경 이력(Changelog)** 를 함께 업데이트합니다. Cursor에서 `FanGames/**` 작업 시 적용되는 규칙: [`.cursor/rules/fangames-project-summary.mdc`](.cursor/rules/fangames-project-summary.mdc).
 
 # 📝 프로젝트 진행 상황 (Progress Report)
 
-상세 기능·테스트·다음 단계는 **[FanGames/project_summary.md](FanGames/project_summary.md)** 를 본다.
+## 🎮 FanGames 구조 (2026-08-03 개편)
+
+| 경로 | 게임 | 상태 |
+|------|------|------|
+| `FanGames/` | **서바이버즈** (뱀서라이크) | 제작 중 |
+| `FanGames/adventure/` | 천타버스 어드벤처 (턴제 로그라이트) | 기존 — 그대로 보존 |
+
+`FanGames/server.js`가 두 게임을 함께 서빙합니다 (`/`, `/adventure/`).
+
+---
+
+아래는 **천타버스 어드벤처**의 진행 기록입니다.
+상세 기능·테스트·다음 단계는 **[FanGames/adventure/project_summary.md](FanGames/adventure/project_summary.md)** 를 본다.
 
 ## ✅ 완료된 작업 (Completed Tasks)
 - [x] 커스텀 서브에이전트 설계 및 생성

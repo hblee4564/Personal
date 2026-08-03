@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 
 echo.
 echo ╔════════════════════════════════════════════╗
-echo ║  🎮 천타버스 어드벤처 - 게임 서버 시작   ║
+echo ║  🎮 천타버스 팬게임 - 서버 시작           ║
 echo ╚════════════════════════════════════════════╝
 echo.
 
@@ -18,8 +18,8 @@ if %errorlevel% equ 0 (
     echo 🚀 포트 8000에서 서버 시작 중...
     echo.
     echo 📍 브라우저에서 열기:
-    echo    http://localhost:8000
-    echo    http://localhost:8000/browser-test.html
+    echo    http://localhost:8000            ^(서바이버즈^)
+    echo    http://localhost:8000/adventure/ ^(천타버스 어드벤처^)
     echo.
     echo 🔴 종료하려면: Ctrl+C
     echo.

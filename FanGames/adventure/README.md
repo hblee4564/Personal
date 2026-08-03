@@ -1,5 +1,12 @@
 # 🎮 천타버스 어드벤처 (Chuntaverse Adventure)
 
+> **⚠️ 경로 변경 안내 (2026-08-03)**
+> 이 게임은 `FanGames/adventure/`로 이동했습니다. 서버(`server.js`)는 한 단계 위인 `FanGames/`에 있습니다.
+> - 서버 실행: `cd FanGames && node server.js`
+> - 게임 주소: **`http://localhost:8000/adventure/`**
+>
+> 아래 문서의 경로·주소 안내는 이동 전 기준이라 일부 낡았습니다.
+
 ## 🚀 게임 시작하기
 
 ### Windows 사용자

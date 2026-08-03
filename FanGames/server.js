@@ -1,5 +1,8 @@
 /**
- * 간단한 HTTP 서버 - 천타버스 어드벤처 게임 테스트용
+ * 간단한 HTTP 서버 - 천타버스 팬게임 정적 서버
+ * FanGames/ 하위를 전부 서빙한다.
+ *   /           → 서바이버즈 (신규)
+ *   /adventure/ → 천타버스 어드벤처 (기존)
  */
 
 const http = require('http');
@@ -7,7 +10,8 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 
-const PORT = 8000;
+// Render 등 PaaS는 포트를 환경변수로 주입한다
+const PORT = process.env.PORT || 8000;
 const PUBLIC_DIR = __dirname;
 
 const server = http.createServer((req, res) => {
@@ -15,9 +19,9 @@ const server = http.createServer((req, res) => {
     const parsedUrl = url.parse(req.url, true);
     let pathname = parsedUrl.pathname;
     
-    // 기본 경로
-    if (pathname === '/') {
-        pathname = '/index.html';
+    // 디렉토리 요청은 index.html로 (예: '/', '/adventure/')
+    if (pathname.endsWith('/')) {
+        pathname += 'index.html';
     }
     
     // 파일 경로 생성
@@ -33,7 +37,11 @@ const server = http.createServer((req, res) => {
     // 파일 읽기
     fs.readFile(filePath, (err, data) => {
         if (err) {
-            if (err.code === 'ENOENT') {
+            // '/adventure' 처럼 슬래시 없는 디렉토리 요청 → 슬래시 붙여 리다이렉트
+            if (err.code === 'EISDIR') {
+                res.writeHead(301, { Location: parsedUrl.pathname + '/' });
+                res.end();
+            } else if (err.code === 'ENOENT') {
                 res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
                 res.end(`<h1>404 Not Found</h1><p>${pathname} 파일을 찾을 수 없습니다.</p>`);
             } else {
@@ -78,7 +86,7 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
     console.log(`
 ╔════════════════════════════════════════════╗
-║  🎮 천타버스 어드벤처 - 게임 서버 시작  ║
+║  🎮 천타버스 팬게임 - 서버 시작            ║
 ╚════════════════════════════════════════════╝
 
 ✅ 서버 실행 중...
@@ -86,9 +94,9 @@ server.listen(PORT, () => {
 📁 디렉토리: ${PUBLIC_DIR}
 
 📋 접근 가능한 페이지:
-  • http://localhost:${PORT}/ (메인 게임)
-  • http://localhost:${PORT}/browser-test.html (테스트 페이지)
-  • http://localhost:${PORT}/test-load.html (로드 테스트)
+  • http://localhost:${PORT}/ (서바이버즈 - 신규)
+  • http://localhost:${PORT}/adventure/ (천타버스 어드벤처)
+  • http://localhost:${PORT}/adventure/browser-test.html (테스트 페이지)
 
 🔴 종료하려면: Ctrl+C
     `);

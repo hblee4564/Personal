@@ -1,16 +1,17 @@
 ---
-description: FanGames 변경 시 project_summary.md 동기화 (진행 문서 SSoT)
-globs: FanGames/**
+description: FanGames/adventure 변경 시 project_summary.md 동기화 (진행 문서 SSoT)
+globs: FanGames/adventure/**
 alwaysApply: false
 ---
 
-# FanGames — `project_summary.md` 자동 갱신
+# 천타버스 어드벤처 — `project_summary.md` 자동 갱신
 
-`FanGames/`에서 작업할 때는 아래를 따른다.
+`FanGames/adventure/`에서 작업할 때는 아래를 따른다.
+(`FanGames/` 루트의 **서바이버즈**는 별도 프로젝트이며 이 규칙의 대상이 아니다.)
 
 ## 언제 갱신하는가
 
-다음에 해당하면 **같은 작업 세션(또는 커밋) 안에서** [FanGames/project_summary.md](FanGames/project_summary.md)를 수정한다.
+다음에 해당하면 **같은 작업 세션(또는 커밋) 안에서** [FanGames/adventure/project_summary.md](FanGames/adventure/project_summary.md)를 수정한다.
 
 - 새 기능·시스템·데이터(JSON)·플로우·밸런스·버그픽스로 **플레이어나 개발자가 알아야 할 변화**가 생긴 경우
 - 테스트·검증 방식이 바뀐 경우 (`test-validate.js` 항목 수 등)
@@ -25,4 +26,4 @@ alwaysApply: false
 
 ## 단일 원본
 
-게임 **진행·기능 요약**의 SSoT는 **`FanGames/project_summary.md`** 뿐이다. 저장소 루트 `PROGRESS.md`는 체크리스트·워크플로용이며, 상세 요약은 중복 작성하지 않고 위 파일로 링크한다.
+어드벤처 **진행·기능 요약**의 SSoT는 **`FanGames/adventure/project_summary.md`** 뿐이다. 저장소 루트 `PROGRESS.md`는 체크리스트·워크플로용이며, 상세 요약은 중복 작성하지 않고 위 파일로 링크한다.
