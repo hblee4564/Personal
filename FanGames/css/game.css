@@ -1,0 +1,212 @@
+/* 천타버스 서바이버즈 — 에메랄드(천양 퍼스널 컬러) 기반 다크 테마 */
+
+:root {
+    --emerald: #2ecc9b;
+    --emerald-dim: #1f8f6d;
+    --bg: #0e1512;
+    --surface: #16211d;
+    --border: #24352f;
+    --text: #e6f2ee;
+    --muted: #8fa9a0;
+    --danger: #c0554f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+}
+
+#stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* 드래그 조작 중 브라우저가 스크롤·확대를 가로채지 않게 한다 */
+    touch-action: none;
+    cursor: crosshair;
+}
+
+/* ── HUD ───────────────────────────────────────── */
+
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: .85rem 1.1rem;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(14, 21, 18, .85), transparent);
+}
+
+#hp-bar {
+    position: relative;
+    flex: 0 1 15rem;
+    height: 1.35rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #0a100e;
+    overflow: hidden;
+}
+
+#hp-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--emerald-dim), var(--emerald));
+    transition: width .12s linear;
+}
+
+#hp-text {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: .72rem;
+    font-weight: 700;
+    color: #04140f;
+}
+
+.stat {
+    display: flex;
+    align-items: baseline;
+    gap: .35rem;
+    font-size: .82rem;
+    color: var(--muted);
+}
+
+.stat b {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ── 오버레이 ──────────────────────────────────── */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1.25rem;
+    background: rgba(9, 14, 12, .88);
+    backdrop-filter: blur(3px);
+}
+
+.overlay[hidden] { display: none; }
+
+.panel {
+    width: 100%;
+    max-width: 26rem;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    text-align: center;
+}
+
+.panel h1 {
+    margin: 0 0 .3rem;
+    font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.4rem);
+    letter-spacing: -.02em;
+}
+
+.panel h1 span { color: var(--emerald); }
+
+.panel h2 {
+    margin: 0 0 1.4rem;
+    font-size: 1.6rem;
+}
+
+.panel .lead {
+    margin: 0 0 1.6rem;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.result-rows {
+    display: grid;
+    gap: .5rem;
+    margin-bottom: 1.6rem;
+}
+
+.result-rows div {
+    display: flex;
+    justify-content: space-between;
+    padding: .6rem .85rem;
+    border-radius: 9px;
+    background: #101a16;
+    font-size: .88rem;
+}
+
+.result-rows b {
+    font-variant-numeric: tabular-nums;
+    color: var(--emerald);
+}
+
+button {
+    width: 100%;
+    padding: .85rem 1rem;
+    border: none;
+    border-radius: 10px;
+    background: var(--emerald);
+    color: #04140f;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+}
+
+button:hover, button:focus-visible {
+    background: #46e0b1;
+    transform: translateY(-1px);
+    outline: none;
+}
+
+button:active { transform: translateY(0); }
+
+.keys {
+    margin: 1.4rem 0 0;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.7;
+}
+
+.keys kbd {
+    padding: .1rem .38rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #101a16;
+    font-family: inherit;
+    font-size: .74rem;
+}
+
+footer.notice {
+    margin-top: 1.6rem;
+    color: var(--muted);
+    font-size: .72rem;
+    line-height: 1.6;
+}
+
+footer.notice a { color: var(--emerald-dim); }
+
+@media (max-width: 30rem) {
+    #hud { gap: .8rem; padding: .6rem .7rem; }
+    #hp-bar { flex-basis: 8rem; }
+    .stat { font-size: .72rem; }
+}

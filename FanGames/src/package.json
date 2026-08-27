@@ -1,0 +1,4 @@
+{
+  "type": "module",
+  "//": "src/ 안의 .js를 ES 모듈로 취급하게 한다. FanGames 루트에 두면 CommonJS인 server.js가 깨진다."
+}
